@@ -1,65 +1,91 @@
-import Image from "next/image";
+import Terminal from "@/components/Terminal";
+import Link from "next/link";
+import SkillBadge from "@/components/SkillBadge";
+import GlassCard from "@/components/GlassCard";
 
 export default function Home() {
+  const bio = "AI & Machine Learning Engineer with 3+ years of experience specialized in the end-to-end development of Large Language Models (LLMs) and Generative AI. Expert in architecting Multi-Agent Systems (LangGraph), optimizing RAG pipelines, and building real-time NLP solutions. I bridge the gap between theoretical research and scalable, production-grade applications.";
+
+  const focusCards = [
+    { emoji: "🤖", title: "Focus", value: "LLMs & Generative AI" },
+    { emoji: "🧠", title: "Architecture", value: "Multi-Agent Systems" },
+    { emoji: "⚡", title: "Optimization", value: "RAG Pipelines" },
+    { emoji: "📊", title: "Domain", value: "NLP & Computer Vision" },
+  ];
+
+  const skillGroups = [
+    { category: "language" as const, skills: ["Python", "JavaScript", "TypeScript", "C++"] },
+    { category: "ai" as const, skills: ["PyTorch", "TensorFlow", "LangChain", "LangGraph", "Hugging Face"] },
+    { category: "web" as const, skills: ["FastAPI", "Next.js", "React.js", "Node.js"] },
+    { category: "infra" as const, skills: ["AWS", "Docker", "Git", "CI/CD"] },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <section id="overview" className="mb-16 scroll-mt-12">
+        <Terminal autoType={bio} className="mb-8" />
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+          {focusCards.map((card, i) => (
+            <GlassCard
+              key={i}
+              className="p-4 border border-slate-200 hover:border-sky-500 transition-colors"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <div className="text-2xl mb-2">{card.emoji}</div>
+              <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1 font-mono">
+                {card.title}
+              </div>
+              <div className="font-semibold text-slate-800">{card.value}</div>
+            </GlassCard>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="flex flex-col sm:flex-row gap-4 mb-16">
+          <Link
+            href="/research"
+            className="flex-1 px-6 py-4 bg-slate-900 text-white rounded-lg font-mono text-sm text-center hover:bg-slate-800 transition shadow-lg flex items-center justify-center gap-2 group"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <span>./research.sh</span>
+            <span className="group-hover:translate-x-1 transition-transform">→</span>
+          </Link>
+          <Link
+            href="/projects"
+            className="flex-1 px-6 py-4 bg-white text-slate-900 border border-slate-200 rounded-lg font-mono text-sm text-center hover:border-sky-500 transition shadow-sm flex items-center justify-center gap-2 group"
           >
-            Documentation
-          </a>
+            <span>./projects.yml</span>
+            <span className="group-hover:translate-x-1 transition-transform">→</span>
+          </Link>
         </div>
-      </main>
-    </div>
+
+        <div className="max-w-3xl">
+           <div className="flex items-center gap-2 border-b border-slate-200 pb-2 mb-6">
+            <span className="text-xl font-bold font-mono text-sky-600">01.</span>
+            <h2 className="text-xl font-bold text-slate-900">Technical Arsenal</h2>
+          </div>
+          <div className="space-y-6">
+            {skillGroups.map((group, i) => (
+              <div key={i} className="flex flex-wrap gap-2">
+                {group.skills.map(skill => (
+                  <SkillBadge key={skill} name={skill} category={group.category} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="philosophy" className="max-w-3xl">
+        <div className="flex items-center gap-2 border-b border-slate-200 pb-2 mb-6">
+          <span className="text-xl font-bold font-mono text-sky-600">02.</span>
+          <h2 className="text-xl font-bold text-slate-900">Engineering Philosophy</h2>
+        </div>
+        <p className="text-slate-600 leading-relaxed font-serif text-lg">
+          I specialize in bridging the gap between innovative research and scalable production-grade applications. 
+          My focus is on end-to-end development of intelligent systems that leverage Large Language Models 
+          and Generative AI to solve real-world complexities. I believe in architecting for robustness, 
+          scalability, and meaningful user impact.
+        </p>
+      </section>
+    </>
   );
 }
