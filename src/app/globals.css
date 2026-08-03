@@ -3,61 +3,129 @@
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-serif: var(--font-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: var(--font-display), var(--font-inter), ui-sans-serif, sans-serif;
 
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-800: #1e293b;
-  --color-slate-900: #0f172a;
+  /* Obsidian background scale (green-tinted blacks) */
+  --color-void: #050807;
+  --color-obsidian-900: #0a0f0c;
+  --color-obsidian-800: #101613;
+  --color-obsidian-700: #1a2420;
+  --color-obsidian-600: #26332d;
 
-  --color-sky-50: #f0f9ff;
-  --color-sky-100: #e0f2fe;
-  --color-sky-500: #0ea5e9;
-  --color-sky-600: #0284c7;
-  --color-sky-700: #0369a1;
-  --color-sky-800: #075985;
+  /* Matrix green scale */
+  --color-matrix-300: #7dffa4;
+  --color-matrix-400: #33ff6b;
+  --color-matrix-500: #00ff41;
+  --color-matrix-600: #00cc34;
+  --color-matrix-700: #009927;
+  --color-matrix-900: #003b10;
 
-  --color-emerald-500: #10b981;
-  --color-emerald-600: #059669;
+  /* Secondary accents */
+  --color-neon-cyan: #00e5ff;
+  --color-neon-cyan-dim: #0891b2;
+  --color-amber-term: #ffb000;
+
+  /* Terminal text */
+  --color-term-text: #c9d6cf;
+  --color-term-muted: #7d8f85;
+  --color-term-faint: #46554d;
 }
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900;
+    @apply bg-void text-term-text font-sans antialiased;
+  }
+
+  ::selection {
+    background: rgb(0 255 65 / 0.25);
+    color: #eafff1;
+  }
+
+  /* Thin green scrollbar on the void */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-obsidian-600) transparent;
   }
 }
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+/* ---------------------------------- glow --------------------------------- */
+
+@utility glow-text {
+  text-shadow:
+    0 0 6px rgb(0 255 65 / 0.55),
+    0 0 24px rgb(0 255 65 / 0.25);
 }
 
-.bg-grid {
-  background-size: 40px 40px;
-  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+@utility glow-text-cyan {
+  text-shadow:
+    0 0 6px rgb(0 229 255 / 0.55),
+    0 0 24px rgb(0 229 255 / 0.25);
 }
+
+@utility glow-border {
+  box-shadow:
+    0 0 0 1px rgb(0 255 65 / 0.45),
+    0 0 18px rgb(0 255 65 / 0.18),
+    inset 0 0 12px rgb(0 255 65 / 0.06);
+}
+
+@utility glow-border-cyan {
+  box-shadow:
+    0 0 0 1px rgb(0 229 255 / 0.45),
+    0 0 18px rgb(0 229 255 / 0.18),
+    inset 0 0 12px rgb(0 229 255 / 0.06);
+}
+
+/* ------------------------------- atmosphere ------------------------------ */
+
+.bg-grid-dark {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(0 255 65 / 0.05), transparent 60%),
+    linear-gradient(to right, rgb(0 255 65 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 255 65 / 0.045) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    40px 40px,
+    40px 40px;
+}
+
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.35;
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.12) 0px,
+    rgb(0 0 0 / 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ------------------------------- terminal -------------------------------- */
 
 .terminal-window {
-  @apply bg-slate-900 rounded-lg overflow-hidden shadow-2xl;
+  @apply bg-obsidian-900 border border-obsidian-700 rounded-lg overflow-hidden shadow-2xl;
 }
 
 .terminal-header {
-  @apply bg-slate-800 px-4 py-2 flex items-center gap-2;
+  @apply bg-obsidian-800 border-b border-obsidian-700 px-4 py-2 flex items-center gap-2;
 }
 
 .terminal-dot {
   @apply w-2.5 h-2.5 rounded-full;
 }
 
-.nav-item-active {
-  @apply border-l-2 border-sky-500 text-sky-600 bg-sky-100/50;
+.cursor-blink {
+  animation: cursorBlink 1.1s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .pulse-ring {
@@ -65,10 +133,55 @@
 }
 
 @keyframes pulseRing {
-  0% { transform: scale(0.8); opacity: 0.5; }
-  100% { transform: scale(2); opacity: 0; }
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
 }
 
-.glass {
-  @apply bg-white/80 backdrop-blur-md border border-white/20;
+.data-grid-plane {
+  animation: gridDrift 14s linear infinite;
+}
+
+@keyframes gridDrift {
+  to {
+    background-position:
+      0 56px,
+      0 56px;
+  }
+}
+
+/* --------------------------- experience timeline -------------------------- */
+
+.role-entry {
+  opacity: 0.4;
+}
+
+.role-entry.is-focused {
+  opacity: 1;
+}
+
+.role-entry.is-focused .role-node {
+  background: var(--color-matrix-500);
+  box-shadow:
+    0 0 8px rgb(0 255 65 / 0.7),
+    0 0 20px rgb(0 255 65 / 0.35);
+}
+
+/* ------------------------------ performance ------------------------------ */
+
+.gpu {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink,
+  .pulse-ring,
+  .data-grid-plane {
+    animation: none;
+  }
 }
